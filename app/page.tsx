@@ -19,10 +19,7 @@ export default function Home() {
   const [budget, setBudget] = useState(false);
   const [limit, setLimit] = useState("40 000");
   const home = () => setBudget(false);
-  const choose = () => {
-    setLimit("40 000");
-    setBudget(true);
-  };
+  const choose = () => setBudget(true);
 
   return (
     <main className="phone">
