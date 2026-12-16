@@ -52,3 +52,35 @@ CI запускает эти же проверки на push/PR. E2E подни�
 Пара 1: запуск и PRODUCT. Пара 2: свои правила, спецификация/план/фича/коммит, git revert и решения. Пары 3–4: экраны и свой UI-kit. Пары 5–6: схема, CRUD, роли, RLS, аудит. Пары 7–8: сценарные тесты, PR, деплой/откат/мониторинг. Пары 9–10: LLM/evals и передача.
 
 Не коммитить реальные .env, ключи и тестовые пароли. .env.example содержит только имена. Публикация репозитория на GitHub не заменяет деплой на Vercel. Баллы и сроки — по выданному силлабусу.
+
+## КТ-2 · Подобрать район
+
+Запустите сервер по инструкции выше. Каждая ссылка открывается отдельно. Для сравнения со снимком откройте ссылку в новой вкладке. Высота окна 812 px. [Правила и источник дизайна](DESIGN.md) · [План](docs/specs/kt2-picker.md).
+
+| Экран и состояние | Адрес | Скриншоты по ширине, px |
+| --- | --- | --- |
+| Главная · обычный вид | [`/`](http://localhost:3000/) | [375](docs/screens/home-success-375.png) · [768](docs/screens/home-success-768.png) · [1440](docs/screens/home-success-1440.png) |
+| Бюджет · выбор | [`/?screen=budget`](http://localhost:3000/?screen=budget) | [375](docs/screens/budget-choice-375.png) · [768](docs/screens/budget-choice-768.png) · [1440](docs/screens/budget-choice-1440.png) |
+| Бюджет · ошибка, нажать «Повторить» | [`/?screen=budget&state=error`](http://localhost:3000/?screen=budget&state=error) | [375](docs/screens/budget-error-375.png) |
+| Бюджет · сумма принята | [`/?screen=budget&state=success`](http://localhost:3000/?screen=budget&state=success) | [375](docs/screens/budget-success-375.png) · [768](docs/screens/budget-success-768.png) · [1440](docs/screens/budget-success-1440.png) |
+| Точки · успешная загрузка или добавление | [`/?screen=places&state=success`](http://localhost:3000/?screen=places&state=success) | [375](docs/screens/places-success-375.png) · [768](docs/screens/places-success-768.png) · [1440](docs/screens/places-success-1440.png) |
+| Точки · ошибка, нажать «Повторить» | [`/?screen=places&state=error`](http://localhost:3000/?screen=places&state=error) | [375](docs/screens/places-error-375.png) |
+| Точки · пусто, добавить место | [`/?screen=places&state=empty`](http://localhost:3000/?screen=places&state=empty) | [375](docs/screens/places-empty-375.png) |
+| Точки · загрузка | [`/?screen=places&state=loading`](http://localhost:3000/?screen=places&state=loading) | [375](docs/screens/places-loading-375.png) |
+| Точки · ввод адреса | [`/?screen=places&state=add`](http://localhost:3000/?screen=places&state=add) | [375](docs/screens/places-add-375.png) |
+| Точки · ошибка формы, ввести адрес | [`/?screen=places&state=invalid`](http://localhost:3000/?screen=places&state=invalid) | [375](docs/screens/places-invalid-375.png) |
+
+Главная содержит постоянные действия без запроса и формы. Загрузка, пустота и ошибка отправки здесь неприменимы. Варианты бюджета встроены в приложение, поэтому у них нет загрузки и пустой выдачи. «Продолжить» при успехе сразу открывает места поездок. Для проверки подтверждения бюджета есть отдельный адрес.
+
+На шаге поездок используются примеры из макета. Состояния загрузки и ошибки зафиксированы параметром для проверки без сервера данных. Успех добавления виден в списке. Введите вымышленный адрес, нажмите «Добавить» и проверьте новую строку. Бюджет и введённые места остаются в памяти вкладки до перезагрузки. В адресной строке только названия шага и состояния.
+
+КТ-2 ограничена началом анкеты. Проверка адреса, срочный переезд, карта, следующие вопросы и остальные разделы не подключены. Неактивные кнопки показывают их расположение в макете.
+
+Для повторного получения PNG в PowerShell остановите локальный сервер, затем выполните в папке проекта под Node.js 24:
+
+```powershell
+$env:HOOD_SHOTS = "1"
+npm.cmd run test:e2e
+Remove-Item Env:HOOD_SHOTS
+```
+Обычный запуск тестов не обновляет снимки.
