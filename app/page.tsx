@@ -3,6 +3,7 @@
 import { Suspense, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import { Places, examples } from "@/components/places";
 import { Budget } from "@/components/budget";
 import { Button } from "@/components/ui/button";
 
@@ -47,7 +48,10 @@ function go(url: string) {
 function Survey() {
   const params = useSearchParams();
   const state = params.get("state");
-  const budget = params.get("screen") === "budget";
+  const visits = params.get("screen") === "places";
+  const survey = visits || params.get("screen") === "budget";
+  const [places, setPlaces] = useState(examples);
+  const openPlaces = (view: string) => go("/?screen=places&state=" + view);
   const [limit, setLimit] = useState("40 000");
   const home = () => go("/");
   const choose = () => go("/?screen=budget");
@@ -56,34 +60,38 @@ function Survey() {
     <main className="phone">
       <div className="status" aria-hidden="true">9:41<span><i /><i /><i /></span></div>
       <header>
-        {budget && <button onClick={home}>‹&nbsp; Назад</button>}
+        {survey && <button onClick={visits ? choose : home}>‹&nbsp; Назад</button>}
         <button className="wordmark" onClick={home}>HooD</button>
-        {!budget && <span>Санкт-Петербург</span>}
+        {!survey && <span>Санкт-Петербург</span>}
       </header>
-      <section key={String(budget)} className="scroll" aria-labelledby="title">
+      <section key={params.get("screen")} className="scroll" aria-labelledby="title">
         <div className="intro" aria-live="polite">
-          <p>{budget ? "Подбор района" : "Мой переезд"}</p>
-          <h1 id="title">{budget ? "Сколько на аренду?" : "С чего начнём?"}</h1>
-          {budget && <p>Для примера смотрим долгосрочную аренду в Санкт-Петербурге.</p>}
+          <p>{survey ? "Подбор района" : "Мой переезд"}</p>
+          <h1 id="title">{visits ? "Куда ездишь?" : survey ? "Сколько на аренду?" : "С чего начнём?"}</h1>
+          {visits ? <p className="places-hint">Ты можешь добавить места, в которых бываешь регулярно, с помощью ввода адреса или выбором точки на карте.</p> : survey && <p>Для примера смотрим долгосрочную аренду в Санкт-Петербурге.</p>}
         </div>
-        {budget ? (
+        {visits ? (
+          <Places state={state} places={places} onChange={setPlaces} open={openPlaces} />
+        ) : survey ? (
           <Budget limit={limit} state={state} onSelect={amount => {
             setLimit(amount);
             if (state) choose();
           }} />
         ) : <Start choose={choose} />}
       </section>
-      {budget && (
-        <Button variant="outline" className="continue" onClick={() => go("/?screen=budget&state=success")}>
+      {visits ? (
+        <Button variant="outline" className="continue" disabled>Продолжить</Button>
+      ) : survey && (
+        <Button variant="outline" className="continue" onClick={() => openPlaces("success")}>
           {state === "error" ? "Повторить" : "Продолжить"}
         </Button>
       )}
       <nav aria-label="Основная навигация">
         {tabs.map(([icon, label]) => (
-          <button key={icon} aria-current={icon === (budget ? "areas" : "home") ? "page" : undefined}
+          <button key={icon} aria-current={icon === (survey ? "areas" : "home") ? "page" : undefined}
             disabled={icon === "collection" || icon === "profile"}
             onClick={icon === "home" ? home : choose}>
-            <span><Icon name={icon} /></span>{budget && icon === "collection" ? "Квартиры" : label}
+            <span><Icon name={icon} /></span>{survey && icon === "collection" ? "Квартиры" : label}
           </button>
         ))}
       </nav>

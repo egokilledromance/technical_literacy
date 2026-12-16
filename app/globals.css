@@ -144,3 +144,21 @@ label { display:block; }
 .limit { overflow-wrap: anywhere; }
 .message { color: var(--color-success); }
 [role="alert"] { color: var(--color-danger); }
+
+.places { display: grid; gap: var(--spacing-ui-19); grid-template-columns: minmax(0, 1fr); }
+.add-place {
+  text-align: left; padding: var(--spacing-ui-15); color: var(--color-status);
+  font: 600 var(--text-caption)/19px Inter; border-radius: var(--radius-card);
+  border: 2px dashed var(--color-dash);
+}
+.add-place span {
+  display: block; margin-top: var(--spacing-ui-4);
+  color: var(--color-subtle); font: 400 var(--text-note)/18px Inter;
+}
+.map {
+  justify-self: start; padding: 0 var(--spacing-ui-10); height: 44px;
+  background: var(--color-fog); border-radius: var(--radius-control);
+  font: 600 var(--text-note)/18px Inter;
+}
+.places form > * { margin-bottom: var(--spacing-ui-6); }
+.places-hint { max-width: min(300px, 100%); }
