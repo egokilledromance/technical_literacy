@@ -89,8 +89,8 @@ function Survey() {
       <nav aria-label="Основная навигация">
         {tabs.map(([icon, label]) => (
           <button key={icon} aria-current={icon === (survey ? "areas" : "home") ? "page" : undefined}
-            disabled={icon === "collection" || icon === "profile"}
-            onClick={icon === "home" ? home : choose}>
+            disabled={icon === "collection"}
+            onClick={icon === "profile" ? () => window.location.assign("/districts") : icon === "home" ? home : choose}>
             <span><Icon name={icon} /></span>{survey && icon === "collection" ? "Квартиры" : label}
           </button>
         ))}
