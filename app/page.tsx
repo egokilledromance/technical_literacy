@@ -1,25 +1,56 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import { Budget } from "@/components/budget";
 import { Button } from "@/components/ui/button";
 
 const tabs = [
   ["home", "Главная"], ["areas", "Районы"],
   ["collection", "Подборка"], ["profile", "Мой выбор"],
 ] as const;
-const hint = "Выберите район или подготовьтесь к\u00a0просмотру уже найденной квартиры.";
-const amounts = ["30 000", "35 000", "40 000"];
 
 function Icon({ name }: { name: typeof tabs[number][0] }) {
   return <Image src={`/hood/${name}.svg`} width={22} height={22} alt="" unoptimized />;
 }
 
-export default function Home() {
-  const [budget, setBudget] = useState(false);
+function Start({ choose }: { choose: () => void }) {
+  return (
+    <div className="actions">
+      <button onClick={choose} aria-label="Подобрать район">
+        <Icon name="areas" />
+        Подобрать район
+        <span>Выберите район для жизни по личным предпочтениям</span>
+      </button>
+      <button disabled>
+        <Icon name="collection" />
+        Проверить адрес
+        <span>Проверьте район квартиры, вставив ссылку на объявление</span>
+      </button>
+      <button disabled>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <circle cx="11" cy="11" r="9" />
+          <path d="M11 5v6l4 4" />
+        </svg>
+        Переезд срочно!
+        <span>Получите шорт-лист вопросов, которые стоит задать собственнику при просмотре</span>
+      </button>
+    </div>
+  );
+}
+
+function go(url: string) {
+  window.history.pushState(null, "", url);
+}
+
+function Survey() {
+  const params = useSearchParams();
+  const state = params.get("state");
+  const budget = params.get("screen") === "budget";
   const [limit, setLimit] = useState("40 000");
-  const home = () => setBudget(false);
-  const choose = () => setBudget(true);
+  const home = () => go("/");
+  const choose = () => go("/?screen=budget");
 
   return (
     <main className="phone">
@@ -36,36 +67,17 @@ export default function Home() {
           {budget && <p>Для примера смотрим долгосрочную аренду в Санкт-Петербурге.</p>}
         </div>
         {budget ? (
-          <>
-            <div className="limit">
-              Ваш предел в месяц
-              <output>До {limit} ₽</output>
-            </div>
-            <div className="amounts" role="group" aria-label="Бюджет на месяц">
-              {amounts.map(amount => (
-                <button key={amount} aria-pressed={limit === amount} onClick={() => setLimit(amount)}>
-                  {amount} ₽
-                </button>
-              ))}
-            </div>
-            <p className="note">Платежи при заселении можно проверить отдельно по&nbsp;каждой квартире.</p>
-          </>
-        ) : (
-          <div className="actions">
-            <button onClick={choose} aria-label="Подобрать район">
-              <Icon name="areas" />
-              Подобрать район
-              <span>{hint}</span>
-            </button>
-            <button disabled aria-label="Проверить адрес">
-              <Icon name="collection" />
-              Проверить адрес
-              <span>{hint}</span>
-            </button>
-          </div>
-        )}
+          <Budget limit={limit} state={state} onSelect={amount => {
+            setLimit(amount);
+            if (state) choose();
+          }} />
+        ) : <Start choose={choose} />}
       </section>
-      {budget && <Button variant="outline" className="continue" disabled>Продолжить</Button>}
+      {budget && (
+        <Button variant="outline" className="continue" onClick={() => go("/?screen=budget&state=success")}>
+          {state === "error" ? "Повторить" : "Продолжить"}
+        </Button>
+      )}
       <nav aria-label="Основная навигация">
         {tabs.map(([icon, label]) => (
           <button key={icon} aria-current={icon === (budget ? "areas" : "home") ? "page" : undefined}
@@ -77,4 +89,8 @@ export default function Home() {
       </nav>
     </main>
   );
+}
+
+export default function Home() {
+  return <Suspense fallback={<p>Открываем HooD…</p>}><Survey /></Suspense>;
 }
