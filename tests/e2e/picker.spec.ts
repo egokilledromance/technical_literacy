@@ -54,7 +54,9 @@ test("Бюджет → точки → назад, повтор и ввод ад�
   await page.goto("/?screen=places&state=empty");
   await button("Добавить точку").click();
   await button("Добавить").click();
-  await expect(page.getByRole("alert")).toBeVisible();
+  const error = page.locator("form").getByRole("alert");
+  await expect(error).toBeVisible();
+  await expect(error).toHaveText("Введите адрес, чтобы добавить точку.");
   await page.getByLabel("Адрес").fill("Учебная улица, 5");
   await button("Добавить").click();
   await expect(page.getByText("Учебная улица, 5")).toBeVisible();
