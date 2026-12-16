@@ -104,7 +104,7 @@ button:not(:disabled) { cursor: pointer; }
 .intro p:first-child { font: 600 var(--text-tab)/15px Inter; letter-spacing: .06em; text-transform: uppercase; }
 .intro h1 { font: 600 var(--text-heading)/34px Inter; color: var(--color-ink); letter-spacing: -.014em; margin: var(--spacing-ui-6) 0 0; }
 .intro h1 + p { margin-top: var(--spacing-ui-6); }
-.actions { display: grid; gap: var(--spacing-ui-4); }
+.actions { display: grid; gap: var(--spacing-ui-5); }
 .actions button {
   display: flex; flex-direction: column; align-items: flex-start;
   width: min(330px,100%); min-height: 140px; padding: var(--spacing-ui-14);
