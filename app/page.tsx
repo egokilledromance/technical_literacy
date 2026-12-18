@@ -2,7 +2,8 @@
 
 import { Suspense, useState } from "react";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
+import { useBudget } from "@/components/budget-provider";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Places, examples } from "@/components/places";
 import { Budget } from "@/components/budget";
 import { Button } from "@/components/ui/button";
@@ -46,13 +47,14 @@ function go(url: string) {
 }
 
 function Survey() {
+  const router = useRouter();
   const params = useSearchParams();
   const state = params.get("state");
   const visits = params.get("screen") === "places";
   const survey = visits || params.get("screen") === "budget";
   const [places, setPlaces] = useState(examples);
   const openPlaces = (view: string) => go("/?screen=places&state=" + view);
-  const [limit, setLimit] = useState("40 000");
+  const [limit, setLimit] = useBudget();
   const home = () => go("/");
   const choose = () => go("/?screen=budget");
 
@@ -90,7 +92,7 @@ function Survey() {
         {tabs.map(([icon, label]) => (
           <button key={icon} aria-current={icon === (survey ? "areas" : "home") ? "page" : undefined}
             disabled={icon === "collection"}
-            onClick={icon === "profile" ? () => window.location.assign("/districts") : icon === "home" ? home : choose}>
+            onClick={icon === "profile" ? () => router.push("/districts") : icon === "home" ? home : choose}>
             <span><Icon name={icon} /></span>{survey && icon === "collection" ? "Квартиры" : label}
           </button>
         ))}
