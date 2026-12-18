@@ -78,20 +78,20 @@ npm run dev
 
 [Правила и источник дизайна](DESIGN.md) · [План](docs/specs/kt2-picker.md) · [Ручная правка главной — eaab4a4](https://github.com/egokilledromance/technical_literacy/commit/eaab4a49ba0fadaace49eba81cba4673ba377343)
 
-Расстояние между карточками увеличено с 4 до 5 px. В Chromium на ширинах 375, 768 и 1440 px оба промежутка составляют 5 px. Высота окна для сравнения со скриншотами — 812 px. Ссылки открывают отдельные состояния при запущенном локальном сервере.
+Расстояние между карточками увеличено с 4 до 5 px. В Chromium на ширинах 375, 768 и 1440 px оба промежутка составляют 5 px. Высота окна для сравнения со скриншотами — 812 px. Ссылки в таблице открывают экраны HooD на Render без локального запуска.
 
 | Экран и состояние | Адрес | Скриншоты по ширине, px |
 | --- | --- | --- |
-| Главная · обычный вид | [`/`](http://localhost:3000/) | [375](docs/screens/home-success-375.png) · [768](docs/screens/home-success-768.png) · [1440](docs/screens/home-success-1440.png) |
-| Бюджет · выбор | [`/?screen=budget`](http://localhost:3000/?screen=budget) | [375](docs/screens/budget-choice-375.png) · [768](docs/screens/budget-choice-768.png) · [1440](docs/screens/budget-choice-1440.png) |
-| Бюджет · ошибка, нажать «Повторить» | [`/?screen=budget&state=error`](http://localhost:3000/?screen=budget&state=error) | [375](docs/screens/budget-error-375.png) |
-| Бюджет · сумма принята | [`/?screen=budget&state=success`](http://localhost:3000/?screen=budget&state=success) | [375](docs/screens/budget-success-375.png) · [768](docs/screens/budget-success-768.png) · [1440](docs/screens/budget-success-1440.png) |
-| Точки · успешная загрузка или добавление | [`/?screen=places&state=success`](http://localhost:3000/?screen=places&state=success) | [375](docs/screens/places-success-375.png) · [768](docs/screens/places-success-768.png) · [1440](docs/screens/places-success-1440.png) |
-| Точки · ошибка, нажать «Повторить» | [`/?screen=places&state=error`](http://localhost:3000/?screen=places&state=error) | [375](docs/screens/places-error-375.png) |
-| Точки · пусто, добавить место | [`/?screen=places&state=empty`](http://localhost:3000/?screen=places&state=empty) | [375](docs/screens/places-empty-375.png) |
-| Точки · загрузка | [`/?screen=places&state=loading`](http://localhost:3000/?screen=places&state=loading) | [375](docs/screens/places-loading-375.png) |
-| Точки · ввод адреса | [`/?screen=places&state=add`](http://localhost:3000/?screen=places&state=add) | [375](docs/screens/places-add-375.png) |
-| Точки · ошибка формы, ввести адрес | [`/?screen=places&state=invalid`](http://localhost:3000/?screen=places&state=invalid) | [375](docs/screens/places-invalid-375.png) |
+| Главная · обычный вид | [`/`](https://hood-itmo.onrender.com/) | [375](docs/screens/home-success-375.png) · [768](docs/screens/home-success-768.png) · [1440](docs/screens/home-success-1440.png) |
+| Бюджет · выбор | [`/?screen=budget`](https://hood-itmo.onrender.com/?screen=budget) | [375](docs/screens/budget-choice-375.png) · [768](docs/screens/budget-choice-768.png) · [1440](docs/screens/budget-choice-1440.png) |
+| Бюджет · ошибка, нажать «Повторить» | [`/?screen=budget&state=error`](https://hood-itmo.onrender.com/?screen=budget&state=error) | [375](docs/screens/budget-error-375.png) |
+| Бюджет · сумма принята | [`/?screen=budget&state=success`](https://hood-itmo.onrender.com/?screen=budget&state=success) | [375](docs/screens/budget-success-375.png) · [768](docs/screens/budget-success-768.png) · [1440](docs/screens/budget-success-1440.png) |
+| Точки · успешная загрузка или добавление | [`/?screen=places&state=success`](https://hood-itmo.onrender.com/?screen=places&state=success) | [375](docs/screens/places-success-375.png) · [768](docs/screens/places-success-768.png) · [1440](docs/screens/places-success-1440.png) |
+| Точки · ошибка, нажать «Повторить» | [`/?screen=places&state=error`](https://hood-itmo.onrender.com/?screen=places&state=error) | [375](docs/screens/places-error-375.png) |
+| Точки · пусто, добавить место | [`/?screen=places&state=empty`](https://hood-itmo.onrender.com/?screen=places&state=empty) | [375](docs/screens/places-empty-375.png) |
+| Точки · загрузка | [`/?screen=places&state=loading`](https://hood-itmo.onrender.com/?screen=places&state=loading) | [375](docs/screens/places-loading-375.png) |
+| Точки · ввод адреса | [`/?screen=places&state=add`](https://hood-itmo.onrender.com/?screen=places&state=add) | [375](docs/screens/places-add-375.png) |
+| Точки · ошибка формы, ввести адрес | [`/?screen=places&state=invalid`](https://hood-itmo.onrender.com/?screen=places&state=invalid) | [375](docs/screens/places-invalid-375.png) |
 
 На главной странице нет формы и сетевого запроса. Варианты бюджета встроены в приложение, поэтому состояния загрузки и пустой выдачи для них не предусмотрены. Кнопка «Продолжить» открывает шаг поездок. Подтверждение бюджета доступно по отдельной ссылке.
 
@@ -109,7 +109,7 @@ Remove-Item Env:HOOD_SHOTS
 
 ## КТ-3 · Каталог и избранное
 
-Раздел «Мой выбор» открывает [каталог районов](http://127.0.0.1:3000/districts). Без настроек Supabase раздел сообщает об отсутствии подключения. Главная страница и анкета остаются доступны.
+Раздел «Мой выбор» открывает [каталог районов](https://hood-itmo.onrender.com/districts). Без настроек Supabase раздел сообщает об отсутствии подключения. Главная страница и анкета остаются доступны.
 
 Для нового проекта Supabase требуется согласованное однократное применение [миграции](supabase/migrations) по [схеме данных](docs/schema.md). Для проверки ролей нужны две учётные записи Supabase Auth. По умолчанию профиль получает роль `mover`. Владелец проекта назначает второй записи роль `moderator` в таблице `profiles`. В браузере используется только публичный ключ.
 
