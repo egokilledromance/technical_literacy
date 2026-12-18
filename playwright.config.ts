@@ -13,6 +13,10 @@ export default defineConfig({
     url: `http://127.0.0.1:${port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
-    env: { COURSE_DEMO: "true", LLM_MODE: "fixture" },
+    env: {
+      COURSE_DEMO: "true", LLM_MODE: "fixture",
+      NEXT_PUBLIC_SUPABASE_URL: "https://hoodfixture.supabase.co",
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_" + "fixture",
+    },
   },
 });

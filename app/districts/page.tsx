@@ -118,7 +118,9 @@ function Catalog({ client, user }: { client: SupabaseClient; user: string }) {
   }
 
   const moderator = data?.role === "moderator";
-  const list = data?.districts.filter(d => !favorites || data.saved.includes(d.id));
+  const area = new URLSearchParams(window.location.search).get("area");
+  const list = data?.districts.filter(d => !favorites || data.saved.includes(d.id))
+    .sort((a, b) => Number(b.name === area) - Number(a.name === area));
   return <>
     <div className="flex items-center justify-between text-secondary">
       <span>{data && (moderator ? "Модератор" : "Переезжающий")}</span>
