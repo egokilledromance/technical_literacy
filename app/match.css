@@ -1,0 +1,19 @@
+.match h1 { font: 600 var(--text-heading)/1.1 Inter; letter-spacing: -.025em; }
+.match > p { color: var(--color-secondary); }
+.match textarea, .match > button, .match details {
+  display:block; width:100%; padding:var(--spacing-ui-14);
+  background:var(--color-surface); border-radius:var(--radius-card);
+  text-align:left; overflow-wrap:anywhere; font-weight:500;
+}
+.match textarea { min-height:140px; resize:vertical; }
+.match .pick, .match textarea { box-shadow:0 4px 4px #0003; }
+.match .pick { margin-left:auto; background:var(--color-fog); width:110px; text-align:center; }
+.match button[aria-pressed=true] { background:var(--color-lime); }
+.bubbles { display:flex; flex-wrap:wrap; gap:var(--spacing-ui-12); justify-content:space-between; }
+.bubbles span { width:104px; min-height:96px; padding:10px; background:var(--color-fog); border-radius:50%; display:grid; place-items:center; text-align:center; font-size:var(--text-note); }
+.match summary { list-style:none; cursor:pointer; }
+.match summary > * { display:flex; justify-content:space-between; gap:4px; }
+.match summary div { font-size:var(--text-note); color:var(--color-secondary); }
+.match summary span { white-space:nowrap; }
+.match details > p, .match details a { display:block; margin-top:var(--spacing-ui-12); font-size:var(--text-note); }
+.match details a { padding-block:12px; text-decoration:underline; }

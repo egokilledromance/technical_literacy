@@ -13,4 +13,4 @@
 
 Проверка — tests/e2e/budget-return.spec.ts. До исправления (10ab652) Playwright получил «До 40 000 ₽» вместо «До 35 000 ₽». После исправления три успешных повтора и полный локальный прогон 9/9.
 
-Ветка fix/kt4-budget-navigation. Публикация PR и проверка CI ожидаются.
+Ветка fix/kt4-budget-navigation. [PR № 1](https://github.com/egokilledromance/technical_literacy/pull/1) объединён с main 18 декабря. [До исправления](https://github.com/egokilledromance/technical_literacy/actions/runs/50285006365) упал budget-return.spec.ts. [После](https://github.com/egokilledromance/technical_literacy/actions/runs/50285241553) проверка успешна. На предпросмотре Render и основном сайте после возврата осталось 35 000 ₽.

@@ -1,10 +1,12 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 import Image from "next/image";
-import { useBudget } from "@/components/budget-provider";
+import { useBudget, useAnswers } from "@/components/budget-provider";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Places, examples } from "@/components/places";
+import { Match, steps } from "@/components/match";
+import "./match.css";
+import { Places } from "@/components/places";
 import { Budget } from "@/components/budget";
 import { Button } from "@/components/ui/button";
 
@@ -52,15 +54,18 @@ function Survey() {
   const state = params.get("state");
   const visits = params.get("screen") === "places";
   const survey = visits || params.get("screen") === "budget";
-  const [places, setPlaces] = useState(examples);
+  const {places, setPlaces} = useAnswers();
   const openPlaces = (view: string) => go("/?screen=places&state=" + view);
   const [limit, setLimit] = useBudget();
+  const screen = params.get("screen") ?? "";
+  const matching = steps.includes(screen);
   const home = () => go("/");
   const choose = () => go("/?screen=budget");
 
   return (
     <main className="phone">
       <div className="status" aria-hidden="true">9:41<span><i /><i /><i /></span></div>
+      {matching ? <Match step={screen} go={go} limit={Number(limit.replace(" ", ""))} places={places} /> : <>
       <header>
         {survey && <button onClick={visits ? choose : home}>‹&nbsp; Назад</button>}
         <button className="wordmark" onClick={home}>HooD</button>
@@ -82,21 +87,22 @@ function Survey() {
         ) : <Start choose={choose} />}
       </section>
       {visits ? (
-        <Button variant="outline" className="continue" disabled>Продолжить</Button>
+        <Button variant="outline" className="continue" disabled={(state !== null && state !== "success") || !places.length} onClick={() => go("/?screen=about")}>Продолжить</Button>
       ) : survey && (
         <Button variant="outline" className="continue" onClick={() => openPlaces("success")}>
           {state === "error" ? "Повторить" : "Продолжить"}
         </Button>
       )}
-      <nav aria-label="Основная навигация">
+      </>}
+      {(!matching || screen === "results") && <nav aria-label="Основная навигация">
         {tabs.map(([icon, label]) => (
-          <button key={icon} aria-current={icon === (survey ? "areas" : "home") ? "page" : undefined}
+          <button key={icon} aria-current={icon === (survey || matching ? "areas" : "home") ? "page" : undefined}
             disabled={icon === "collection"}
             onClick={icon === "profile" ? () => router.push("/districts") : icon === "home" ? home : choose}>
-            <span><Icon name={icon} /></span>{survey && icon === "collection" ? "Квартиры" : label}
+            <span><Icon name={icon} /></span>{(survey || matching) && icon === "collection" ? "Квартиры" : label}
           </button>
         ))}
-      </nav>
+      </nav>}
     </main>
   );
 }
